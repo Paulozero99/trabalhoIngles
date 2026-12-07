@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Have You Ever?</title>
+    <link rel="icon" type="image/png" href="/assets/images/H.png">
+    <link rel="apple-touch-icon" href="/assets/images/H.png">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <main class="app">
+
+        <!-- TELA 1: criar ou entrar em uma sala -->
+        <section id="tela-inicio" class="tela">
+            <header class="marca">
+                <span class="marca-selo">?</span>
+                <h1>Have You Ever<span>?</span></h1>
+            </header>
+
+            <div class="cartoes">
+                <article class="cartao">
+                    <h2>Criar sala</h2>
+
+                    <label for="nome-criador">Seu nome</label>
+                    <input
+                        type="text"
+                        id="nome-criador"
+                        placeholder="Ex.: Ana"
+                        maxlength="20"
+                        autocomplete="off"
+                    >
+
+                    <button id="criar-sala" class="botao botao-principal">
+                        Criar sala
+                    </button>
+                </article>
+
+                <article class="cartao">
+                    <h2>Entrar em uma sala</h2>
+
+                    <label for="nome-jogador">Seu nome</label>
+                    <input
+                        type="text"
+                        id="nome-jogador"
+                        placeholder="Ex.: Bruno"
+                        maxlength="20"
+                        autocomplete="off"
+                    >
+
+                    <label for="codigo-sala">Código da sala</label>
+                    <input
+                        type="text"
+                        id="codigo-sala"
+                        class="entrada-codigo"
+                        placeholder="ABCD"
+                        maxlength="4"
+                        autocomplete="off"
+                    >
+
+                    <button id="entrar-sala" class="botao botao-secundario">
+                        Entrar
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <!-- TELA 2: sala de espera -->
+        <section id="tela-sala" class="tela" hidden>
+            <header class="marca marca-pequena">
+                <h1>Have You Ever<span>?</span></h1>
+            </header>
+
+            <article class="cartao cartao-sala">
+                <p class="rotulo">Código da sala</p>
+                <p id="codigo-atual" class="codigo">---</p>
+                <p class="dica">Compartilhe este código com a turma.</p>
+
+                <h2>Jogadores</h2>
+                <ul id="lista-jogadores" class="lista-jogadores"></ul>
+
+                <div class="acoes">
+                    <button id="iniciar-jogo" class="botao botao-principal" hidden>
+                        Iniciar partida
+                    </button>
+
+                    <button id="sair-sala" class="botao botao-fantasma">
+                        Sair da sala
+                    </button>
+                </div>
+
+                <p id="aviso-espera" class="dica" hidden>
+                    Aguardando o organizador iniciar a partida...
+                </p>
+            </article>
+        </section>
+
+        <!-- TELA 3: jogo -->
+        <section id="area-jogo" class="tela tela-jogo" hidden>
+            <header class="topo-jogo">
+                <h1>Have You Ever<span>?</span></h1>
+                <span id="rodada-atual" class="pilula"></span>
+            </header>
+
+            <div class="jogo">
+                <div class="palco">
+                    <p id="jogador-atual" class="vez"></p>
+
+                    <article id="cartao-pergunta" class="carta">
+                        <p class="carta-rotulo">Pergunta</p>
+                        <h2 id="pergunta-atual"></h2>
+                        <p id="frase-base" class="frase-base"></p>
+                    </article>
+
+                    <p id="ultima-resposta" class="ultima"></p>
+
+                    <div id="alternativas" class="alternativas"></div>
+                </div>
+            </div>
+
+            <div id="fim-de-jogo" class="fim" hidden>
+                <p class="rotulo">Fim de jogo</p>
+                <h2 id="vencedor"></h2>
+                <section class="ranking">
+                    <h3>Ranking final</h3>
+                    <ol id="ranking-final"></ol>
+                </section>
+                <button id="voltar-inicio" class="botao botao-principal">
+                    Voltar ao início
+                </button>
+            </div>
+        </section>
+
+        <p id="mensagem" class="mensagem" role="status">Aguardando conexão...</p>
+
+    </main>
+
+    <script type="module" src="/js/app.js"></script>
+
+</body>
+</html>

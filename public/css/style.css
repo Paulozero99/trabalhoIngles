@@ -1,0 +1,586 @@
+:root {
+    --fundo: #14111c;
+    --fundo-2: #1c1826;
+    --superficie: #242030;
+    --superficie-2: #2e293c;
+    --borda: #3b3550;
+    --texto: #ece9f5;
+    --texto-suave: #a59fb8;
+    --roxo: #8b5cf6;
+    --roxo-forte: #7c3aed;
+    --roxo-claro: #c4b5fd;
+    --cinza-botao: #3a3548;
+    --raio: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    min-width: 280px;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--texto);
+    background: var(--fundo);
+}
+
+.app {
+    width: min(1040px, calc(100% - 32px));
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 32px 0 48px;
+}
+
+.tela {
+    display: grid;
+    gap: 24px;
+}
+
+.marca {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    padding: 12px 0;
+    text-align: center;
+}
+
+.marca-selo {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
+    border-radius: 18px;
+    background: var(--roxo);
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+h1 span {
+    color: var(--roxo);
+}
+
+.marca p {
+    color: var(--texto-suave);
+}
+
+.marca-pequena h1 {
+    font-size: 28px;
+}
+
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cartao {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    min-width: 0;
+    padding: 24px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.cartao h2 {
+    font-size: 20px;
+}
+
+label {
+    margin-bottom: -6px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+input {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 14px;
+    font: inherit;
+    color: var(--texto);
+    background: var(--fundo-2);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #6f688a;
+}
+
+input:focus {
+    border-color: var(--roxo);
+}
+
+.entrada-codigo {
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    text-align: center;
+    font-weight: 700;
+}
+
+.botao {
+    min-height: 48px;
+    padding: 13px 18px;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.botao:hover:not(:disabled) {
+    opacity: 0.88;
+}
+
+.botao:active:not(:disabled) {
+    opacity: 0.72;
+}
+
+.botao:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.botao-principal {
+    background: var(--roxo-forte);
+}
+
+.botao-secundario {
+    background: var(--cinza-botao);
+    border: 1px solid var(--roxo);
+    color: var(--roxo-claro);
+}
+
+.botao-fantasma {
+    background: transparent;
+    border: 1px solid var(--borda);
+    color: var(--texto-suave);
+}
+
+.cartao-sala {
+    width: min(520px, 100%);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.rotulo {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.codigo {
+    font-size: clamp(38px, 12vw, 56px);
+    font-weight: 800;
+    letter-spacing: 0.25em;
+    padding-left: 0.25em;
+    color: var(--roxo-claro);
+    overflow-wrap: anywhere;
+}
+
+.dica {
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.lista-jogadores {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    text-align: left;
+}
+
+.lista-jogadores li {
+    padding: 11px 14px;
+    background: var(--fundo-2);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.lista-jogadores li.fora {
+    opacity: 0.5;
+}
+
+.acoes {
+    display: grid;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.topo-jogo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.topo-jogo h1 {
+    min-width: 0;
+    font-size: 26px;
+}
+
+.pilula {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--roxo-claro);
+    background: var(--superficie);
+    border: 1px solid var(--roxo);
+    border-radius: 999px;
+}
+
+.jogo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.palco {
+    min-width: 0;
+    display: grid;
+    gap: 18px;
+}
+
+.vez {
+    justify-self: start;
+    max-width: 100%;
+    padding: 8px 16px;
+    font-weight: 700;
+    color: var(--texto-suave);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    overflow-wrap: anywhere;
+}
+
+.vez.minha {
+    color: #fff;
+    background: var(--roxo-forte);
+    border-color: transparent;
+}
+
+.carta {
+    display: grid;
+    gap: 14px;
+    align-content: center;
+    min-height: clamp(180px, 30vh, 220px);
+    padding: 32px;
+    text-align: center;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 24px;
+}
+
+.carta h2 {
+    font-size: clamp(22px, 4vw, 32px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.frase-base {
+    font-size: clamp(20px, 3.5vw, 28px);
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--texto);
+}
+
+.carta-rotulo {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--roxo-claro);
+}
+
+.carta.minha {
+    border: 2px solid var(--roxo);
+}
+
+.carta.espera h2 {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--texto-suave);
+}
+
+.ultima {
+    min-height: 1.4em;
+    font-size: 14px;
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+
+.alternativas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.botao-alternativa {
+    min-height: 56px;
+    padding: 18px;
+    font-size: 17px;
+    color: #fff;
+    background: var(--roxo-forte);
+    border: 0;
+}
+
+.botao-sim {
+    background: var(--roxo-forte);
+}
+
+.botao-nao {
+    background: var(--cinza-botao);
+    border: 1px solid var(--borda);
+}
+
+.placar {
+    min-width: 0;
+    padding: 20px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.placar h3 {
+    margin-bottom: 12px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.placar ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.placar li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--fundo-2);
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+
+.placar li.atual {
+    border-color: var(--roxo);
+    background: var(--superficie-2);
+}
+
+.placar li.fora {
+    opacity: 0.45;
+}
+
+.placar .nome {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.placar .nome small {
+    margin-left: 6px;
+    color: var(--texto-suave);
+}
+
+.placar .pts {
+    flex-shrink: 0;
+    font-weight: 800;
+    color: var(--roxo-claro);
+}
+
+.fim {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    gap: 14px;
+    align-content: center;
+    justify-items: center;
+    padding: 24px;
+    text-align: center;
+    background: var(--fundo);
+    z-index: 10;
+}
+
+.ranking {
+    width: min(440px, 100%);
+    margin-top: 6px;
+    padding: 16px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.ranking h3 {
+    margin-bottom: 12px;
+}
+
+.ranking ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.ranking li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--fundo-2);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.fim h2 {
+    font-size: clamp(28px, 6vw, 44px);
+    color: var(--roxo-claro);
+}
+
+.mensagem {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+@media (max-width: 760px) {
+    .app {
+        width: min(100% - 24px, 1040px);
+        padding: 20px 0 32px;
+    }
+
+    .cartoes,
+    .jogo {
+        grid-template-columns: 1fr;
+    }
+
+    .jogo {
+        gap: 16px;
+    }
+
+    .placar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .app {
+        width: calc(100% - 20px);
+        padding-top: 12px;
+    }
+
+    .tela {
+        gap: 16px;
+    }
+
+    .marca {
+        padding: 8px 0;
+    }
+
+    .marca-selo {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 26px;
+    }
+
+    .marca-pequena h1,
+    .topo-jogo h1 {
+        font-size: 21px;
+    }
+
+    .marca p {
+        max-width: 280px;
+        font-size: 14px;
+    }
+
+    .cartao,
+    .placar {
+        padding: 16px;
+    }
+
+    .topo-jogo {
+        align-items: flex-start;
+    }
+
+    .pilula {
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+
+    .carta {
+        min-height: 180px;
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .alternativas {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .botao-alternativa {
+        font-size: 16px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .app {
+        padding-top: 12px;
+        padding-bottom: 16px;
+    }
+
+    .marca {
+        padding: 4px 0;
+    }
+
+    .marca-selo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .carta {
+        min-height: 140px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
